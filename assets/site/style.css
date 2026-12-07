@@ -91,6 +91,31 @@ html[lang=zh-CN] .card-copy h3 {font-weight:600; font-size:clamp(18px,1.68vw,24p
 .about-bio {display:flex; align-items:flex-start; gap:17px}
 .about-bio img {object-fit:cover; border-radius:3px; width:70px; height:88px}
 .about-bio p,.timeline p {font-size:14px; color:var(--muted); margin:8px 0 14px; line-height:1.75}
+.about-links {display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center}
+.exchange {border-top:1px solid var(--border); padding:38px 0 46px}
+.exchange-head {max-width:46em; margin-bottom:24px}
+.exchange-head .affil {margin-bottom:10px}
+.exchange-head h2 {font-size:29px; margin-bottom:8px}
+.exchange-lead {font-size:15px; line-height:1.8; color:var(--muted)}
+.exchange-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-bottom:24px}
+.exchange-item {display:flex; flex-direction:column; background:#f3f2ea; border:1px solid var(--border); border-top:2px solid var(--green); border-radius:4px; padding:18px 20px}
+.exchange-tag {font-size:11px; font-weight:650; letter-spacing:.04em; color:var(--rust); margin-bottom:8px}
+.exchange-item h3 {font:550 18px/1.38 var(--typeface); letter-spacing:-.01em; margin-bottom:8px}
+html[lang=zh-CN] .exchange-item h3 {font-weight:600; font-size:17px; line-height:1.5}
+.exchange-item p {font-size:13.5px; line-height:1.75; color:var(--muted); margin:0 0 16px}
+.exchange-links {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 14px; margin-top:auto; padding-top:10px; border-top:1px solid #e1e3d8}
+.exchange-mail {font-size:12.5px; font-weight:600; color:var(--rust)}
+.exchange-mail span {display:inline-block; padding-left:4px; transition:transform .2s}
+.exchange-mail:hover span {transform:translateX(3px)}
+.exchange-repo {font-size:12px; color:var(--muted)}
+.exchange-repo:hover {color:var(--rust)}
+.exchange-foot {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px}
+.exchange-meta {display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px}
+.paper-exchange {margin:4px 0 28px; padding:22px 24px; background:#f3f2ea; border:1px solid var(--border); border-left:3px solid var(--green); border-radius:4px}
+.paper-exchange .affil {margin-bottom:8px}
+.paper-exchange h2 {font-size:21px; line-height:1.4; margin-bottom:8px}
+.paper-exchange>p:not(.affil) {font-size:14.5px; line-height:1.8; color:#34443a; margin:0 0 16px}
+.paper-exchange .exchange-foot {justify-content:flex-start}
 .timeline li {display:grid; grid-template-columns:110px 1fr; gap:14px; padding-bottom:15px}
 .timeline h3 {font:550 15px/1.5 var(--typeface); letter-spacing:0}
 .timeline p {margin:2px 0 0; font-size:12px}
@@ -182,6 +207,9 @@ html[lang=zh-CN] .paper-section h2 {font-size:clamp(23px,2vw,29px); line-height:
   .card-copy h3 {font-size:21px}
   .card-copy p {margin:4px 0 8px;font-size:13px}
   .collabs,.about {grid-template-columns:1fr;gap:22px;padding-block:25px}
+  .exchange {padding:28px 0 34px}
+  .exchange-grid {grid-template-columns:1fr;gap:14px}
+  .paper-exchange {padding:18px}
   .paper-hero {grid-template-columns:1fr;gap:17px;padding:18px 0}
   .paper-art {max-width:420px}
   .paper-art img {max-height:135px;object-fit:cover}
@@ -198,6 +226,7 @@ html[lang=zh-CN] .paper-section h2 {font-size:clamp(23px,2vw,29px); line-height:
   .paper-section>p {font-size:15px}
 }
 @media(max-width:480px){
+  .hero-actions {flex-wrap:wrap;gap:12px 18px}
   .nav-cv {display:none}
   .hero h1 span {display:block;margin:7px 0 0 1px;font-size:.43em}
   .geo-plate {aspect-ratio:1.75}
