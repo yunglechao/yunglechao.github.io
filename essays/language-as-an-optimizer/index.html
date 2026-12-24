@@ -38,11 +38,33 @@
 
 <p>There’s something else I’ve been wondering about. Suppose a 1B model can represent the dynamics of a particular environment really well. If you give me a 1B model and ask me to train it from scratch, can I actually get there?</p>
 
-<p>Say I train a big model on some data, distill it down to 1B, and it works really well. Could I have gotten the same result by training the 1B model directly on the same data? I suspect it might take quite a few more parameters to learn something than to represent it once you’ve learned it.</p>
+<p>Say I train a 1B model and a 70B model on the same snooker videos, and the 70B model does much better. Then I distill the 70B model into the 1B model. I try them both on some videos neither has seen, and now the 1B model does about as well as the 70B.</p>
+
+<p>That’s a bit odd. It’s still a 1B model. It’s seen all these videos before. What exactly did the 70B model teach it?</p>
+
+<p>Back to the cue ball. Say it stops a centimeter short of the cushion on one shot and a meter short on another. If all I label is whether the ball reached the cushion, both labels are zero.</p>
+
+<p>Suppose the 1B model gives the ball a 10% chance of reaching the cushion on either shot. Train on those labels and both numbers should go down. Now suppose the 70B model gives the two shots a 40% chance and a 1% chance respectively. If I use those probabilities as my training targets, that first 10% should go <em>up</em>.</p>
+
+<p>I find this a little funny. One ball barely missed the cushion and the other stopped a meter away. When I put the dataset together, I gave them both a zero. Then I spent all that compute training a 70B model to tell the 1B model that the two shots were actually quite different.</p>
+
+<p>That’s why I think distillation and what I said about language being a shortcut are really the same idea. The big model has already worked some of this out. Passing on what it learned can make the optimization problem easier for the small model. Come to think of it, could you look at LLM pretraining this way too? Through language, we’re distilling part of our own world model into the LLM.</p>
 
 <p>Now suppose I already have an LLM. Could it do the bit I did at the beginning? Maybe it looks at a few wrong predictions and suggests training the 1B model to estimate speed as an auxiliary task. Once it’s trained, I take the LLM away, show the predictor a few shots on a different table, and let it make the next prediction on its own.</p>
 
-<p>If that works, the LLM is the optimizer I had in mind.</p>
+<p>If that works, the LLM is the optimizer I had in mind. A minute ago it was the student. Now it’s the teacher.</p>
+
+<p>Writing this got me thinking about scaling laws.</p>
+
+<p>Earlier I said we might need too many parameters to train a state predictor directly. Which parameter count did I mean? How many it takes to learn something, or how many it takes to represent it once you’ve learned it?</p>
+
+<p>It does feel a bit like cheating to train a 70B model first and then turn around and say all I needed was 1B.</p>
+
+<p>But hang on. For those two shots I had the entire video at training time. I knew exactly where the ball stopped. What if I’d just asked the 1B model to predict how far short it would stop as well? Could I have trained it directly that way?</p>
+
+<p>I’d like to train models at 1B, 3B, 7B and 14B, then change how I put the data together, or try a different optimizer, and run the whole thing again. At each size I’d use the same amount of data and compute for both runs. Say I got a big jump in accuracy on the snooker task going from 1B to 7B the first time around. Would I still get as much out of going from 1B to 7B the second time?</p>
+
+<p>When we plot a scaling law, how much of the gain comes from a larger model being able to represent a better solution? And how much comes from making a good solution easier to find?</p>
 
 <details class="essay-note" id="clock">
 <summary>A small example with two parameters. How many updates does it take?</summary>
@@ -68,7 +90,7 @@
 <p>Both fits eventually give me 52 cm. Getting the training error below 0.1 cm takes 318 updates with the first one and 114 with the second. Once time is centered, I can change the slope without moving the average predicted position.</p>
 <p>There’s no language model in this example. I just find it interesting that even for a straight line, how I write it down can make this much difference to how long it takes to fit.</p>
 </details>
-<p class="essay-reading">Related papers &nbsp; <a href="https://proceedings.mlr.press/v162/lampinen22a.html">Tell me why!</a> &nbsp; <a href="https://proceedings.mlr.press/v235/lin24g.html">Dynalang</a></p>
+<p class="essay-reading">Related papers &nbsp; <a href="https://proceedings.mlr.press/v162/lampinen22a.html">Tell me why!</a> &nbsp; <a href="https://proceedings.mlr.press/v235/lin24g.html">Dynalang</a> &nbsp; <a href="https://proceedings.mlr.press/v267/busbridge25a.html">Distillation Scaling Laws</a></p>
 </article></main>
 <footer class="wrap footer"><a href="../../#blog">← Back to home</a><span>© 2026 Yongle Zhao</span><a href="#top">Back to top ↑</a></footer>
 </body></html>
