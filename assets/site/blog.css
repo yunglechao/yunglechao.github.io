@@ -13,11 +13,15 @@
 .essay h1,.essay h2 {color:var(--ink);text-wrap:balance}
 .essay h1 {font:400 clamp(39px,5.4vw,63px)/1.04 var(--typeface);letter-spacing:-.043em}
 .essay h1:lang(zh-CN) {font-size:clamp(30px,4.2vw,45px);font-weight:600;line-height:1.34;letter-spacing:-.015em}
+.essay h1:lang(zh-CN) span {display:inline-block}
 .essay-by {display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.45;color:var(--muted);margin-top:23px}
 .essay-by:lang(zh-CN) {font-size:14px}
-.essay>p {margin:1.08em 0;text-wrap:pretty}
-.essay>p.essay-lead {font-size:1.2em;line-height:1.51;color:var(--ink)}
-.essay>p.essay-lead:lang(zh-CN) {font-size:1.13em;line-height:1.86}
+.essay>p,.essay-note>p {margin:1em 0;text-wrap:pretty}
+.essay-note {border-block:1px solid var(--border);margin-top:2.15em;padding:1em 0;font-size:.92em}
+.essay-note summary {color:var(--rust);cursor:pointer;line-height:1.55}
+.essay-note[open] summary {margin-bottom:1.3em}
+.essay-note>p:last-child {margin-bottom:.25em}
+.essay>p.essay-reading {font-size:.82em;color:var(--muted);margin-top:1.5em}
 .essay>p a {color:var(--rust);text-decoration:underline;text-decoration-color:#c2927f;text-underline-offset:.18em;text-decoration-thickness:1px}
 .essay>p a:hover {text-decoration-color:currentColor}
 .essay h2 {margin:1.65em 0 .6em;font-size:1.62em;line-height:1.22;letter-spacing:-.027em}

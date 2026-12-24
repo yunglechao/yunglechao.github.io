@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Language an Optimizer for World Models? · Yongle Zhao</title>
-<meta name="description" content="Can a change in how we describe the same observations make a model learn faster? A toy car, two clocks, and a hypothesis about the cost of learning a world model."><meta name="author" content="Yongle Zhao">
+<title>Language Is a Shortcut to Learning a World Model · Yongle Zhao</title>
+<meta name="description" content="Suppose a 1B model can represent the dynamics of an environment. Can I get a 1B model to learn those dynamics from scratch?"><meta name="author" content="Yongle Zhao">
 <link rel="canonical" href="https://yunglechao.github.io/essays/language-as-an-optimizer/">
 <link rel="alternate" hreflang="en" href="https://yunglechao.github.io/essays/language-as-an-optimizer/"><link rel="alternate" hreflang="zh-CN" href="https://yunglechao.github.io/essays/language-as-an-optimizer/zh/"><link rel="alternate" hreflang="x-default" href="https://yunglechao.github.io/essays/language-as-an-optimizer/">
-<meta property="og:type" content="article"><meta property="og:title" content="Is Language an Optimizer for World Models?"><meta property="og:description" content="Can a change in how we describe the same observations make a model learn faster? A toy car, two clocks, and a hypothesis about the cost of learning a world model."><meta property="og:url" content="https://yunglechao.github.io/essays/language-as-an-optimizer/">
+<meta property="og:type" content="article"><meta property="og:title" content="Language Is a Shortcut to Learning a World Model"><meta property="og:description" content="Suppose a 1B model can represent the dynamics of an environment. Can I get a 1B model to learn those dynamics from scratch?"><meta property="og:url" content="https://yunglechao.github.io/essays/language-as-an-optimizer/">
 <meta property="article:published_time" content="2026-12-24"><meta name="theme-color" content="#f9f8f3">
 <link rel="icon" href="../../assets/site/mark.png"><link rel="stylesheet" href="../../assets/site/style.css?v=3">
-<link rel="stylesheet" href="../../assets/site/blog.css?v=1">
+<link rel="stylesheet" href="../../assets/site/blog.css?v=2">
 <script defer src="../../assets/site/site.js"></script><script defer src="../../assets/site/blog.js?v=1"></script>
 </head><body id="top"><a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast"><a class="brand" href="../../"><img src="../../assets/site/mark.png" width="32" height="32" alt=""><span>Yongle Zhao</span></a>
@@ -17,15 +17,37 @@
 <a class="lang" data-language-switch href="zh/" hreflang="zh" lang="zh" aria-label="切换至中文">中文</a></nav></header>
 <main id="main" class="wrap"><article class="essay">
 <header class="essay-head"><p class="affil"><span></span><a href="../../#blog">Blog</a></p>
-<h1>Is Language an Optimizer for World Models?</h1><p class="essay-by"><a href="../../">Yongle Zhao</a><span aria-hidden="true">·</span><time datetime="2026-12-24">December 24, 2026</time></p></header>
-<p class="essay-lead">Imagine an agent that has never read a book. Give it enough time to watch the world, act in it, and make mistakes, and it might eventually learn to predict much of what happens around it. What, then, does reading save it?</p>
-<p>I once called language a shortcut to learning a world model. I’ve since realized that I had two quite different shortcuts in mind.</p>
-<p>Suppose you’ve watched a thousand collisions between two balls and I’ve seen ten. Of course I can learn from you. The case that interests me more is this one. <strong>We’ve watched exactly the same ten collisions. You say one sentence, and suddenly I learn faster.</strong> What did that sentence change?</p>
+<h1>Language Is a Shortcut to Learning a World Model</h1><p class="essay-by"><a href="../../">Yongle Zhao</a><span aria-hidden="true">·</span><time datetime="2026-12-24">December 24, 2026</time></p></header>
+<p>A while ago I wrote that language is a shortcut to learning a world model. I’ve been thinking about what I meant by that. In a sense, I think human language is a pretty good optimizer. It may let us learn a world model much faster.</p>
 
-<h2 id="clock">Set the clock back three and a half seconds</h2>
-<p>Here’s an example small enough to work through one update at a time. A toy car travels in a straight line at constant speed. I record its position once a second from second 0 through second 7 and get 20, 24, 28, 32, 36, 40, 44, and 48 centimeters. Where will it be at second 8?</p>
-<p>I fit a straight line to the observations. You glance at my work and suggest setting the clock to zero halfway through the observation window. So I rewrite <span class="formula">x̂ = a + bt</span> as <span class="formula">x̂ = a + b(t − 3.5)</span>.</p>
-<p>Both forms can express any straight line. Both start with the same flat line at zero. Try step 5 below, then step 100. Which line comes closer to the eight observations?</p>
+<p>My guess is that in the long run we could learn a world model either way, by training a language model or by learning to predict the next state directly. Maybe training the state predictor is just too hard for us at the moment. Or maybe it takes a much bigger model than we can afford to train.</p>
+
+<p>Take snooker. I show you a few frames of the cue ball rolling toward the cushion. Will it get there?</p>
+
+<p>If you asked me to build a model for this, I’d probably start by detecting the ball. I’d use a few consecutive frames to estimate its speed and see how fast it’s slowing down. From there it should be fairly easy to work out how far it’ll roll.</p>
+
+<p>Even as I write this, I’m thinking, how hard can it be to train a state predictor for that?</p>
+
+<p>Well, I’ve already defined the state for it. I’ve even told it how to get the speed from the video.</p>
+
+<p>How many shots did I have to watch to learn the concept of speed? Come to think of it, none. I knew what speed was before I ever watched snooker. Put me in front of a new table and I might need a few shots to get a feel for how fast the table plays.</p>
+
+<p>Of course, I saw plenty of things moving around when I was a kid. But if nobody had taught me the definition of speed, how many things would I have had to watch before it occurred to me to divide distance by time? I honestly have no idea.</p>
+
+<p>That’s what I had in mind when I called language a shortcut. People have spent a long time figuring out how the world works, and we’ve written a good deal of it down. Train a model to predict the next token on that material and, to some extent, it gets to pick up where we left off.</p>
+
+<p>There’s something else I’ve been wondering about. Suppose a 1B model can represent the dynamics of a particular environment really well. If you give me a 1B model and ask me to train it from scratch, can I actually get there?</p>
+
+<p>Say I train a big model on some data, distill it down to 1B, and it works really well. Could I have gotten the same result by training the 1B model directly on the same data? I suspect it might take quite a few more parameters to learn something than to represent it once you’ve learned it.</p>
+
+<p>Now suppose I already have an LLM. Could it do the bit I did at the beginning? Maybe it looks at a few wrong predictions and suggests training the 1B model to estimate speed as an auxiliary task. Once it’s trained, I take the LLM away, show the predictor a few shots on a different table, and let it make the next prediction on its own.</p>
+
+<p>If that works, the LLM is the optimizer I had in mind.</p>
+
+<details class="essay-note" id="clock">
+<summary>A small example with two parameters. How many updates does it take?</summary>
+<p>A toy car moves at constant speed. At seconds 0 through 7 its positions in centimeters are 20, 24, 28, 32, 36, 40, 44, and 48. Let’s fit a line and predict the position at second 8.</p>
+<p>I can write the line as <span class="formula">x̂ = a + bt</span> or as <span class="formula">x̂ = a + b(t − 3.5)</span>. All I’ve done is set the clock to zero halfway through. Try step 5 and then step 100. Which line fits better?</p>
 <figure class="clock-demo" id="demo" aria-labelledby="demo-title">
 <div class="clock-panel" hidden>
 <div class="clock-head"><h3 id="demo-title">One car, two clocks</h3><span>Position / cm</span></div>
@@ -43,26 +65,10 @@
 </div>
 <figcaption>Both fits use full-batch gradient descent from a = b = 0 with learning rate 0.05 and half the mean squared error as loss. RMSE is measured on the eight observations. The open circle at 8 s is held out of training.</figcaption>
 </figure>
-<p>The original clock gets off to a faster start. But to bring the root mean squared error on the eight observations below 0.1 cm, <strong>the original fit takes 318 updates. The centered fit takes 114.</strong> Keep training and both predictions for second 8 approach 52 cm.</p>
-<p>With the original clock, increasing the slope also raises the average predicted position. The intercept has to compensate. Once time is centered, the line pivots around the middle of the observation window. Changing the slope leaves the average alone. Each parameter now has a separate job.</p>
-<p>Gradient descent still does the updating. Your sentence helped because I understood it and changed coordinates. One line of code could have done the same thing. <strong>Could a language model discover when to make a change like that on its own?</strong></p>
-
-<h2 id="language">What a sentence can save us</h2>
-<p>Back to the two balls. If the table moves and the camera moves too, the paths on screen can look complicated. Someone suggests, “Track the distance between their centers first.” If the camera motion simply translates the image, subtracting the two positions cancels that shift. Approaches and rebounds from many different shots now look much more alike.</p>
-<p>This is what I find so valuable about human language. People have spent generations working out which quantities to compare, which changes to ignore, and how to break hard problems into smaller ones. Terms like <em>relative velocity</em> and <em>frame of reference</em> carry those choices forward. A new learner can pick them up without repeating the entire search.</p>
-<p>This is part of the appeal of learning a world model through language. A state predictor trained on video may have to discover for itself that relative motion deserves a variable of its own. In learning to predict the next token in physics textbooks, a language model gets repeated exposure to the same abstraction in collisions, pursuit problems, and trains passing each other. When that model is paired with vision and encounters a new clip, it already has a hypothesis worth trying first.</p>
-<p>My hunch is that <strong>language can give a new model a starting point that took people generations to find.</strong> Someone paid for that search, and pretraining costs more still. How many new environments would the model have to learn in before the savings in interaction and compute covered that investment?</p>
-<p>When I think of a language model as an optimizer, I picture it taking part in the next round of learning. Say a predictor fails whenever the image shifts. The language model inspects the errors, proposes relative positions, and picks two clips with identical ball motion but different camera shifts to test the idea. If the errors persist, it looks for a missing variable. The language model chooses what to try next. The environment tests that choice.</p>
-
-<h2 id="test">How I’d test the shortcut</h2>
-<p><a href="https://proceedings.mlr.press/v162/lampinen22a.html">Lampinen and colleagues</a> found that training agents to produce explanations helped them learn relational and causal structure in their tasks. <a href="https://proceedings.mlr.press/v235/lin24g.html">Dynalang</a> jointly predicts future visual and language representations, letting agents use descriptions, rules, and instructions to guide their actions. I want to tease apart two possible sources of improvement. How much comes from extra experience? How much comes from reorganizing experience the learner already has?</p>
-<p>I’d give four groups of models identical trajectories and train them all to predict future states. For the first group, that’s the entire task. A second also learns to describe the observed segment in words, for instance, “The distance between the balls first decreases, then increases.” A fixed program produces these descriptions from the visible prefix alone. A third predicts equivalent structured labels in place of words. A fourth learns to predict the same amount of text, shuffled across examples.</p>
-<p>At test time I’d remove all text, introduce unfamiliar camera movements and collision angles, and ask the models to predict the next few seconds of relative motion. Holding parameter count and trajectory count fixed, I’d measure total compute to reach a target prediction error. Then I’d vary data and model size separately to see if the gains extend to fewer observations or fewer parameters. I’d count the cost of generating descriptions and calling the language model, and report pretraining costs separately.</p>
-<p>If structured labels speed up learning just as much as words do, I’d credit the choice of variables. If the improvement disappears when the hints go away, I’d hesitate to say the model learned the regularity. Testing the language model’s active role takes one more comparison. Let it choose the next experiment based on errors, then compare its choices with a fixed plan with the same interaction budget.</p>
-
-<h2 id="destination">What if both learners get there?</h2>
-<p>My hunch is that when observations and actions can reveal the dynamics, a model trained directly on state transitions could eventually match the predictions of a language-assisted model, given enough experience, compute, and capacity. I don’t know which of those resources constrains us most today. The toy car shows a difference in just one quantity, the number of updates needed to hit a target.</p>
-<p>That difference is what keeps me interested. If a regularity takes a million trials to learn and the world gives us only a thousand, <strong>learning faster can decide whether we learn it at all.</strong></p>
+<p>Both fits eventually give me 52 cm. Getting the training error below 0.1 cm takes 318 updates with the first one and 114 with the second. Once time is centered, I can change the slope without moving the average predicted position.</p>
+<p>There’s no language model in this example. I just find it interesting that even for a straight line, how I write it down can make this much difference to how long it takes to fit.</p>
+</details>
+<p class="essay-reading">Related papers &nbsp; <a href="https://proceedings.mlr.press/v162/lampinen22a.html">Tell me why!</a> &nbsp; <a href="https://proceedings.mlr.press/v235/lin24g.html">Dynalang</a></p>
 </article></main>
 <footer class="wrap footer"><a href="../../#blog">← Back to home</a><span>© 2026 Yongle Zhao</span><a href="#top">Back to top ↑</a></footer>
 </body></html>
