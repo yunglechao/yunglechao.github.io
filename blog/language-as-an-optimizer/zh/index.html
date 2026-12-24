@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语言是学习世界模型的优化器吗？ · 赵永乐</title>
+<meta name="description" content="同样的观测，同样的参数，只换一种描述，能让模型学得更快吗？从一辆玩具车出发，讨论语言如何改变学习世界模型的代价。"><meta name="author" content="Yongle Zhao">
+<link rel="canonical" href="https://yunglechao.github.io/blog/language-as-an-optimizer/zh/">
+<link rel="alternate" hreflang="en" href="https://yunglechao.github.io/blog/language-as-an-optimizer/"><link rel="alternate" hreflang="zh-CN" href="https://yunglechao.github.io/blog/language-as-an-optimizer/zh/"><link rel="alternate" hreflang="x-default" href="https://yunglechao.github.io/blog/language-as-an-optimizer/">
+<meta property="og:type" content="article"><meta property="og:title" content="语言是学习世界模型的优化器吗？"><meta property="og:description" content="同样的观测，同样的参数，只换一种描述，能让模型学得更快吗？从一辆玩具车出发，讨论语言如何改变学习世界模型的代价。"><meta property="og:url" content="https://yunglechao.github.io/blog/language-as-an-optimizer/zh/">
+<meta property="article:published_time" content="2026-12-24"><meta name="theme-color" content="#f9f8f3">
+<link rel="icon" href="../../../assets/site/mark.png"><link rel="stylesheet" href="../../../assets/site/style.css?v=3">
+<link rel="stylesheet" href="../../../assets/site/blog.css?v=1">
+<script defer src="../../../assets/site/site.js"></script><script defer src="../../../assets/site/blog.js?v=1"></script>
+</head><body id="top"><a class="skip" href="#main">跳至正文</a>
+<header class="wrap mast"><a class="brand" href="../../../zh/"><img src="../../../assets/site/mark.png" width="32" height="32" alt=""><span>Yongle Zhao</span></a>
+<nav aria-label="主导航"><a href="../../../research/zh/">研究论文</a>
+<a href="../../../zh/#about">个人经历</a>
+<a class="lang" data-language-switch href="../" hreflang="en" lang="en" aria-label="Switch to English">EN</a></nav></header>
+<main id="main" class="wrap"><article class="essay">
+<header class="essay-head"><p class="affil"><span></span><a href="../../../zh/#blog">博客</a></p>
+<h1>语言是学习世界模型的优化器吗？</h1><p class="essay-by"><a href="../../../zh/">赵永乐</a><span aria-hidden="true">·</span><time datetime="2026-12-24">2026 年 12 月 24 日</time></p></header>
+<p class="essay-lead">假设一个智能体从没读过一本书。只要让它在世界里待得足够久，观察、行动、试错，它最终也能学会预测很多事情。那读书到底替它省下了什么？</p>
+<p>我以前说过，对学习世界模型来说，语言是一条捷径。后来我发现，“捷径”里有两种很不同的情形。</p>
+<p>你看了一千次小球碰撞，告诉我会发生什么。我只看了十次，当然能从你那里学到东西。更让我好奇的是另一种情形。<strong>我们俩看过的恰好是同样的十次碰撞，你说了一句话，我就学得更快了。</strong>这句话改变了什么？</p>
+
+<h2 id="clock">把钟拨回三秒半</h2>
+<p>先看一个简单到可以把每一步都算出来的例子。一辆玩具车沿直线匀速行驶。从第 0 秒到第 7 秒，我每秒记录一次位置，得到 20、24、28、32、36、40、44、48 厘米。现在要预测第 8 秒的位置。</p>
+<p>我用一条直线去拟合这些点。你看了一眼，建议我把计时的零点放在这段观测的正中间。于是我把 <span class="formula">x̂ = a + bt</span> 写成了 <span class="formula">x̂ = a + b(t − 3.5)</span>。</p>
+<p>两种写法都能表示任意一条直线，都从零开始学。把滑块先放到第 5 步，再拉到第 100 步，看看哪条线更靠近那八个点。</p>
+<figure class="clock-demo" id="demo" aria-labelledby="demo-title">
+<div class="clock-panel" hidden>
+<div class="clock-head"><h3 id="demo-title">同一辆车，两种计时方式</h3><span>位置 / 厘米</span></div>
+<svg viewBox="0 0 644 276" role="img" aria-label="八个白点是观测位置，空心圆是第 8 秒的真实位置。虚线用原始时间，实线用居中时间。">
+<g class="clock-grid"><path d="M42 234H602"/><text x="30" y="239" text-anchor="end">0</text><path d="M42 174H602"/><text x="30" y="179" text-anchor="end">20</text><path d="M42 114H602"/><text x="30" y="119" text-anchor="end">40</text><path d="M42 54H602"/><text x="30" y="59" text-anchor="end">60</text><text x="42" y="258" text-anchor="middle">0</text><text x="112" y="258" text-anchor="middle">1</text><text x="182" y="258" text-anchor="middle">2</text><text x="252" y="258" text-anchor="middle">3</text><text x="322" y="258" text-anchor="middle">4</text><text x="392" y="258" text-anchor="middle">5</text><text x="462" y="258" text-anchor="middle">6</text><text x="532" y="258" text-anchor="middle">7</text><text x="602" y="258" text-anchor="middle">8</text><text x="628" y="258" text-anchor="middle">秒</text></g>
+<path class="held-out" d="M602 25V234"/>
+<path class="fit original" data-fit="0"/><path class="fit centered" data-fit="1"/>
+<g class="clock-dots"><circle cx="42" cy="174" r="5"/><circle cx="112" cy="162" r="5"/><circle cx="182" cy="150" r="5"/><circle cx="252" cy="138" r="5"/><circle cx="322" cy="126" r="5"/><circle cx="392" cy="114" r="5"/><circle cx="462" cy="102" r="5"/><circle cx="532" cy="90" r="5"/><circle class="clock-truth" cx="602" cy="78" r="7"/></g></svg>
+<table class="clock-values"><thead><tr><th scope="col">时间坐标</th><th scope="col">误差 (cm)</th><th scope="col">第 8 秒预测 (cm)</th></tr></thead>
+<tbody><tr><th scope="row"><i class="key original"></i>t</th><td data-rmse="0"></td><td data-next="0"></td></tr>
+<tr><th scope="row"><i class="key centered"></i>t − 3.5</th><td data-rmse="1"></td><td data-next="1"></td></tr></tbody></table>
+<div class="clock-controls"><label for="steps">更新步数 <output for="steps"></output></label>
+<div class="steps-quick" role="group" aria-label="跳到指定步数"><button type="button" data-step="0">0</button><button type="button" data-step="5">5</button><button type="button" data-step="100">100</button><button type="button" data-step="114">114</button><button type="button" data-step="318">318</button></div></div>
+<input type="range" id="steps" min="0" max="400" step="1" value="50">
+</div>
+<figcaption>两组都用全批量梯度下降，初始参数 a = b = 0，学习率为 0.05，损失为均方误差的一半。图中误差为八个观测点的均方根误差，空心圆为未参与训练的第 8 秒位置。</figcaption>
+</figure>
+<p>前几步，用原来的时钟学得更快。可要让八个点上的均方根误差低于 0.1 厘米，<strong>原来的写法用了 318 步，换个计时起点只用了 114 步。</strong>继续训练，两者对第 8 秒的预测都会趋近 52 厘米。</p>
+<p>为什么会这样？原先，调大一点斜率，整段预测的平均位置也跟着升高，截距还得往回调。把时间居中后，直线绕着观测区间的中点旋转，改斜率不再牵动平均位置。两个参数可以各管一件事。</p>
+<p>这个例子里，执行更新的依然是梯度下降。那句话起作用，是因为我听懂了它，换了坐标。直接写一行代码做同样的变换，效果完全一样。<strong>语言模型能自己发现什么时候该换一套坐标吗？</strong></p>
+
+<h2 id="language">一句话能替模型省下什么</h2>
+<p>回到小球碰撞。假如桌子在动，相机也在动，画面里的轨迹会很复杂。这时，有人说“先看两个球心之间的距离怎么变”。如果镜头移动让整个画面平移，两个球的位置一相减，就消掉了这段共同位移。原本散落在许多画面里的接近与分离，突然可以放在一起学了。</p>
+<p>我觉得人类语言特别有价值的地方就在这里。前人已经花了大量时间，摸索出哪些量值得比较、哪些变化可以忽略、一个难题可以拆成哪几个小问题。我们把这些选择写进了“相对速度”“参考系”这样的词里。后来者读到它们，就有机会省掉一次漫长的搜索。</p>
+<p>这也是我对语言模型这条路线的理解。一个从视频出发的状态预测器，可能得自己发现“两个物体的相对运动”值得单独建模。一个学过物理教材的语言模型，在预测下一个词元的过程中，就有机会反复接触这个抽象在碰撞、追赶、会车中的用法。等它接入视觉系统，看到一段新视频时，就有了一个可以优先尝试的假设。</p>
+<p>所以我猜，<strong>语言可以把人类花了很多代才找到的学习方法，变成下一个模型的起点。</strong>这笔搜索成本由前人付过了，语言模型的预训练也要花钱。值得算的是，同一个模型把这些经验带进多少个新环境以后，省下的交互和计算能抵得上这笔投入。</p>
+<p>我说“语言模型是优化器”，指的是它还可以参与下一轮学习。比如，预测器每次遇到画面整体平移就出错。语言模型看到这些失败，提出改用相对位置，再挑两段运动相同、视角平移量不同的录像来验证。如果误差仍然很大，就接着查漏掉了哪个变量。这里，语言模型在决定下一步试什么，环境负责检验这个选择。</p>
+
+<h2 id="test">怎样检验这条捷径</h2>
+<p><a href="https://proceedings.mlr.press/v162/lampinen22a.html">Lampinen 等人</a>发现，在他们设计的任务中，让智能体学习生成解释，有助于它掌握关系和因果结构。<a href="https://proceedings.mlr.press/v235/lin24g.html">Dynalang</a> 则把未来的视觉和语言表征放在一起预测，让智能体利用描述、规则和指令来行动。我想进一步分清，语言带来的收益里，有多少来自额外的经验，有多少来自对已有经验的重新组织。</p>
+<p>我会让四组模型看完全相同的运动轨迹，都要预测后续状态。第一组只做这一件事。第二组还要用文字描述已经看见的片段，比如“两球间距先缩小，后增大”。描述由固定程序从已见轨迹生成，程序看不到未来。第三组也做辅助预测，把同一句话换成等价的结构化标签。第四组把文字在样本间打乱，保留相同的文本训练量。</p>
+<p>测试时撤掉文字，换一批没见过的相机运动和碰撞角度，让模型独立预测接下来几秒的相对运动。先固定参数量和轨迹数，比较达到同一预测误差所需的总计算量。再分别改变轨迹数和模型大小，看能否少采样、少用参数。生成描述、调用语言模型的开销也要算进去，预训练成本单独列出。</p>
+<p>如果文字和结构化标签都能提速，效果又差不多，我会把收益归给选对了变量。要是还得在测试时给出文字提示才能看到提升，我就得重新考虑模型究竟学到了什么。至于语言模型能否主动改进学习过程，还需要让它根据错误挑选下一次实验，和固定方案在同样的交互预算下比较。</p>
+
+<h2 id="destination">如果最后都能学会</h2>
+<p>我的猜想是，在观测和行动足以辨认规律的环境里，给足经验、计算和容量，直接学习状态转移的模型也有机会达到和借助语言的模型相近的预测水平。我不确定今天的瓶颈究竟是样本、算力，还是参数量。玩具车的例子只改变了达到目标所需的更新步数。</p>
+<p>但恰恰是这个差别让我在意。假如一种规律需要看一百万次才能学会，而我们在现实里只有一千次机会，那么，<strong>学得更快，就决定了我们这一次究竟能不能学会。</strong></p>
+</article></main>
+<footer class="wrap footer"><a href="../../../zh/#blog">← 返回主页</a><span>© 2026 Yongle Zhao</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
